@@ -142,6 +142,13 @@ class MenuButtonWidget extends BaseWidget<MenuButtonWidgetProps, WidgetState> {
     };
   }
 
+  static getMetaPropertiesMap(): Record<string, any> {
+    return {
+      currentItem: {},
+      currentIndex: 0,
+    };
+  }
+
   menuItemClickHandler = (onClick: string | undefined, index: number) => {
     if (onClick) {
       const config: ExecuteTriggerPayload = {

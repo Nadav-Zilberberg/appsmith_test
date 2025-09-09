@@ -99,6 +99,35 @@ export default [
           props.menuItemsSource === MenuItemsSource.STATIC || !props.sourceData,
         dependencies: ["menuItemsSource", "sourceData"],
         panelConfig: configureMenuItemsConfig,
+        dynamicBindingPathList: [
+          {
+            key: "config.label",
+          },
+          {
+            key: "config.isVisible",
+          },
+          {
+            key: "config.isDisabled",
+          },
+          {
+            key: "config.onClick",
+          },
+          {
+            key: "config.iconName",
+          },
+          {
+            key: "config.iconAlign",
+          },
+          {
+            key: "config.iconColor",
+          },
+          {
+            key: "config.backgroundColor",
+          },
+          {
+            key: "config.textColor",
+          },
+        ],
       },
     ],
   },
