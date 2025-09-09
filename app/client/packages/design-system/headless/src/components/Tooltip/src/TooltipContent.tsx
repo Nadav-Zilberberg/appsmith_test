@@ -1,3 +1,12 @@
+function getFullscreenElement() {
+  return (
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.mozFullScreenElement ||
+    document.msFullscreenElement
+  );
+}
+
 import React, { forwardRef } from "react";
 import {
   useMergeRefs,
@@ -25,12 +34,12 @@ const _TooltipContent = (
 
   if (!context.open) return null;
 
-  const root = context.refs.domReference.current?.closest(
+  const fullscreenElement = getFullscreenElement();\n\n  const root = context.refs.domReference.current?.closest(
     "[data-theme-provider]",
   ) as HTMLElement;
 
   return (
-    <FloatingPortal root={rootProp ?? root}>
+    <FloatingPortal root={rootProp ?? fullscreenElement ?? root}>
       <div
         className={className}
         data-tooltip-content=""

@@ -1,3 +1,12 @@
+function getFullscreenElement() {
+  return (
+    document.fullscreenElement ||
+    document.webkitFullscreenElement ||
+    document.mozFullScreenElement ||
+    document.msFullscreenElement
+  );
+}
+
 import React from "react";
 import RCTooltip from "rc-tooltip";
 
@@ -8,6 +17,14 @@ import { TooltipClassName } from "./Tooltip.constants";
 import { Text } from "../Text";
 
 function Tooltip(props: TooltipProps) {
+  const getTooltipContainer = () => {
+    const fullscreenElement = getFullscreenElement();
+    if (fullscreenElement) {
+      return fullscreenElement;
+    }
+    return document.body;
+  };
+
   const { children, className, content, isDisabled = false, ...rest } = props;
   const disabledProps: { visible?: boolean } = {};
 
