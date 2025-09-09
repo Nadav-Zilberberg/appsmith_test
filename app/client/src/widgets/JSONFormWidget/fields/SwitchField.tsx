@@ -38,6 +38,7 @@ const COMPONENT_DEFAULT_VALUES: SwitchComponentOwnProps = {
   labelTextSize: BASE_LABEL_TEXT_SIZE,
   label: "",
 };
+    labelPosition?: LabelPosition;
 
 const isValid = (value: boolean, schemaItem: SwitchFieldProps["schemaItem"]) =>
   !schemaItem.isRequired || value;
@@ -52,6 +53,7 @@ function SwitchField({
     schemaItem;
   const { executeAction } = useContext(FormContext);
 
+  labelPosition: LabelPosition.Left,
   const {
     field: { onBlur, onChange, value },
   } = useController({
@@ -116,6 +118,7 @@ function SwitchField({
   );
 
   return (
+      schemaItem.labelPosition,
     <Field
       accessor={schemaItem.accessor}
       defaultValue={passedDefaultValue ?? schemaItem.defaultValue}

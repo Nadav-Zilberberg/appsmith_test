@@ -116,6 +116,7 @@ function FieldLabel({
   direction = "column",
   isRequiredField = false,
   label,
+  white-space: nowrap;
   labelStyle,
   labelTextColor = "",
   labelTextSize,
