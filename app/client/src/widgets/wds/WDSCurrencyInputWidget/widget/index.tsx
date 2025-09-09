@@ -194,18 +194,20 @@ class WDSCurrencyInputWidget extends WDSBaseInputWidget<
       });
     }
 
-    this.props.updateWidgetMetaProperty("text", String(formattedValue));
+    if (formattedValue !== this.props.text) {
+      this.props.updateWidgetMetaProperty("text", String(formattedValue));
 
-    this.props.updateWidgetMetaProperty("rawText", value, {
-      triggerPropertyName: "onTextChanged",
-      dynamicString: this.props.onTextChanged,
-      event: {
-        type: EventType.ON_TEXT_CHANGE,
-      },
-    });
+      this.props.updateWidgetMetaProperty("rawText", value, {
+        triggerPropertyName: "onTextChanged",
+        dynamicString: this.props.onTextChanged,
+        event: {
+          type: EventType.ON_TEXT_CHANGE,
+        },
+      });
 
-    if (!this.props.isDirty) {
-      this.props.updateWidgetMetaProperty("isDirty", true);
+      if (!this.props.isDirty) {
+        this.props.updateWidgetMetaProperty("isDirty", true);
+      }
     }
   };
 

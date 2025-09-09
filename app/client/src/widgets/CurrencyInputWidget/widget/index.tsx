@@ -524,17 +524,19 @@ class CurrencyInputWidget extends BaseInputWidget<
       });
     }
 
-    // text is stored as what user has typed
-    this.props.updateWidgetMetaProperty("text", String(formattedValue), {
-      triggerPropertyName: "onTextChanged",
-      dynamicString: this.props.onTextChanged,
-      event: {
-        type: EventType.ON_TEXT_CHANGE,
-      },
-    });
+    if (formattedValue !== this.props.text) {
+      // text is stored as what user has typed
+      this.props.updateWidgetMetaProperty("text", String(formattedValue), {
+        triggerPropertyName: "onTextChanged",
+        dynamicString: this.props.onTextChanged,
+        event: {
+          type: EventType.ON_TEXT_CHANGE,
+        },
+      });
 
-    if (!this.props.isDirty) {
-      this.props.updateWidgetMetaProperty("isDirty", true);
+      if (!this.props.isDirty) {
+        this.props.updateWidgetMetaProperty("isDirty", true);
+      }
     }
   };
 
