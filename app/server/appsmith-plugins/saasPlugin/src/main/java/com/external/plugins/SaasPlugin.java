@@ -29,6 +29,7 @@ import org.pf4j.PluginWrapper;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
+import java.util.Map;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.reactive.ClientHttpRequest;
 import org.springframework.http.codec.json.Jackson2JsonEncoder;
@@ -159,6 +160,17 @@ public class SaasPlugin extends BasePlugin {
                                         new Stopwatch("SaaS Plugin objectMapper reading value as string for body");
                                 ActionExecutionResult result =
                                         saasObjectMapper.readValue(body, ActionExecutionResult.class);
+                                Object resultBody = result.getBody();
+                                if (resultBody instanceof Map) {
+                                    Map<String, Object> bodyMap = (Map<String, Object>) resultBody;
+                                    String[] keys = {"records", "results", "data", "value"};
+                                    for (String key : keys) {
+                                        if (bodyMap.containsKey(key) && bodyMap.get(key) instanceof List) {
+                                            result.setBody(bodyMap.get(key));
+                                            break;
+                                        }
+                                    }
+                                }
                                 processStopwatch.stopAndLogTimeInMillis();
                                 return result;
                             } catch (IOException e) {
