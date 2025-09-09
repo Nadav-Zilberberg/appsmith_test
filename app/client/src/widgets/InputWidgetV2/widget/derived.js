@@ -42,7 +42,7 @@ export default {
 
     let parsedRegex = null;
 
-    if (props.regex) {
+    if (props.regex if (props.regex) {if (props.regex) { props.regex.length > 0) {
       /*
        * break up the regexp pattern into 4 parts: given regex, regex prefix , regex pattern, regex flags
        * Example /test/i will be split into ["/test/gi", "/", "test", "gi"]
