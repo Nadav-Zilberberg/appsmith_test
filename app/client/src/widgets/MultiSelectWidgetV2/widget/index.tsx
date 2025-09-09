@@ -763,11 +763,6 @@ class MultiSelectWidget extends BaseWidget<
     };
   }
 
-  static getDefaultPropertiesMap(): Record<string, string> {
-    return {
-      selectedOptions: "defaultOptionValue",
-    };
-  }
 
   // TODO: Fix this the next time the file is edited
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -777,6 +772,12 @@ class MultiSelectWidget extends BaseWidget<
       filterText: "",
       isDirty: false,
     };
+  }
+
+  componentDidMount() {
+    if (this.props.selectedOptions === undefined) {
+      this.props.updateWidgetMetaProperty("selectedOptions", this.props.defaultOptionValue);
+    }
   }
 
   componentDidUpdate(prevProps: MultiSelectWidgetProps): void {
