@@ -1,0 +1,11 @@
+--- a/app/client/src/widgets/CurrencyInputWidget/widget/derived.js
++++ b/app/client/src/widgets/CurrencyInputWidget/widget/derived.js
+@@ -71,7 +71,7 @@
+     }
+ 
+     if (text) {
+-      const parsed = parseFloat(
++      let parsed = parseFloat(
+         text
+           .replace(new RegExp(`[${getLocaleThousandSeparator()}]`, "g"), "")
+           .replace(new RegExp(`[${getLocaleDecimalSeperator()}]`), "."),
